@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       } else {
         alert("Copy this link and send it to your friend: " + inviteData.url);
-      }
+      
 
     });
   }
