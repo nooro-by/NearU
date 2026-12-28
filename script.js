@@ -1,57 +1,65 @@
 
-
 document.addEventListener("DOMContentLoaded", function () {
 
-  // Welcome message
-  console.log("Welcome to NearU! 💜");
-
-  // Invite your best friend
+  // 1. Invite your best friend
   const inviteBtn = document.getElementById("inviteBtn");
 
   if (inviteBtn) {
-    inviteBtn.addEventListener("click", function () {
-      const message = "Join me on NearU! 💜 A little world for us to hang out together.";
-      alert(message);
-    });
-  }
+    inviteBtn.addEventListener("click", async function () {
 
-  // Activity buttons
-  const activities = document.querySelectorAll(".activity");
+      const inviteData = {
+        title: "Join me on NearU! 💜",
+        text: "Let's hang out, play games and make memories together!",
+        url: "https://nooro-by.github.io/NearU/"
+      };
 
-  activities.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const activity = button.dataset.name;
-
-      alert(
-        "Welcome to " + activity + "! 🌷\n\nThis feature is coming soon to NearU."
-      );
-    });
-  });
-
-  // Daily question
-  const answerBtn = document.getElementById("answerBtn");
-
-  if (answerBtn) {
-    answerBtn.addEventListener("click", function () {
-      const answer = prompt(
-        "Where would you love to travel with your best friend? 💕"
-      );
-
-      if (answer && answer.trim() !== "") {
-        alert("Your answer: " + answer + "\n\nWhat a lovely dream! ✨");
+      if (navigator.share) {
+        try {
+          await navigator.share(inviteData);
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            alert("Unable to share right now. Please try again!");
+          }
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(inviteData.url);
+          alert("NearU link copied! Send it to your friend. 💌");
+        } catch (error) {
+          alert("Copy this link: " + inviteData.url);
+        }
       }
     });
   }
 
-  // Bottom navigation
-  const navButtons = document.querySelectorAll(".bottom-nav button");
+  // 2. Other activity buttons
+  const activityButtons = document.querySelectorAll(".activity-btn");
+
+  activityButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const activity = button.textContent.trim();
+      alert(activity + " is coming soon on NearU! 💜");
+    });
+  });
+
+  // 3. Daily question
+  const dailyQuestionBtn = document.getElementById("dailyQuestionBtn");
+
+  if (dailyQuestionBtn) {
+    dailyQuestionBtn.addEventListener("click", function () {
+      alert("Today's question: What is your favourite memory of us? 💗");
+    });
+  }
+
+  // 4. Bottom navigation
+  const navButtons = document.querySelectorAll(".nav-btn");
 
   navButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      const section = button.innerText.trim();
-
-      alert(section + " section is coming soon! 💜");
+      const section = button.textContent.trim();
+      alert(section + " section is coming soon! ✨");
     });
   });
 
 });
+
