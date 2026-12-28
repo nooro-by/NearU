@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // 1. Invite your best friend
+  // 1. INVITE YOUR BEST FRIEND
   const inviteBtn = document.getElementById("inviteBtn");
 
   if (inviteBtn) {
@@ -22,27 +22,25 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         }
       } else {
-        try {
-          await navigator.clipboard.writeText(inviteData.url);
-          alert("NearU link copied! Send it to your friend. 💌");
-        } catch (error) {
-          alert("Copy this link: " + inviteData.url);
-        }
+        alert("Copy this link and send it to your friend: " + inviteData.url);
       }
+
     });
   }
 
-  // 2. Other activity buttons
-  const activityButtons = document.querySelectorAll(".activity-btn");
+  // 2. ACTIVITY BUTTONS
+  // Exclude the invite button so it doesn't get two click handlers.
+  const activityButtons = document.querySelectorAll(
+    ".activity-btn:not(#inviteBtn)"
+  );
 
   activityButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      const activity = button.textContent.trim();
-      alert(activity + " is coming soon on NearU! 💜");
+      alert(button.textContent.trim() + " is coming soon on NearU! 💜");
     });
   });
 
-  // 3. Daily question
+  // 3. DAILY QUESTION
   const dailyQuestionBtn = document.getElementById("dailyQuestionBtn");
 
   if (dailyQuestionBtn) {
@@ -51,13 +49,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 4. Bottom navigation
+  // 4. BOTTOM NAVIGATION
   const navButtons = document.querySelectorAll(".nav-btn");
 
   navButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      const section = button.textContent.trim();
-      alert(section + " section is coming soon! ✨");
+      alert(button.textContent.trim() + " section is coming soon! ✨");
     });
   });
 
